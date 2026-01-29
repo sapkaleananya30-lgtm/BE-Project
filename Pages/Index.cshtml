@@ -1,0 +1,124 @@
+﻿@page
+@model be_project.Pages.IndexModel
+
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<head>
+    <link rel="icon" href="~/images/icon.png" id="favicon">
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GreenGrocers</title>
+    <link rel="stylesheet" href="#" asp-append-version="true" />
+
+</head>
+
+
+<body>
+
+    <section class="home">
+
+        <div class="content">
+            <h3>Welcome to GreenGrocers</h3>
+            <p>Welcome to GreenGrocers! Freshness, flavor, and health delivered right to your doorstep.</p>
+
+        </div>
+
+    </section>
+    <h2>Available Products</h2>
+    <div class="product-list">
+        @if (Model.Products == null || Model.Products.Count == 0)
+        {
+            <p>No products available.</p>
+        }
+        else
+        {
+            @foreach (var product in be_project.Pages.addproductsModel.ProductList)
+            {
+                <div class="product-card">
+                    <h3>@product.Name</h3>
+                    <p>Price: @product.Price.ToString("C", new System.Globalization.CultureInfo("hi-IN"))</p>
+
+                    <p>Expiry Date: @product.ExpiryDate.ToShortDateString()</p>
+                    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+
+                </div>
+            }
+
+        }
+    </div>
+    <style>
+        .product-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .product-card {
+            border: 1px solid #ccc;
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            width: 200px;
+        }
+
+            .product-card img {
+                max-width: 100%;
+                height: auto;
+            }
+    </style>
+
+
+
+    <div class="section" id="about">
+        <div class="container flex">
+            <div class="visual">
+                <img src="https://www.lalpathlabs.com/blog/wp-content/uploads/2019/01/Fruits-and-Vegetables.jpg" alt="" />
+            </div>
+            <div class="text">
+                <div class="secondary"><h2>About GreenGrocres</h2></div>
+
+
+
+                <p>
+                    Welcome to Green Grocer, your trusted online marketplace for the freshest fruits, vegetables, grains, and pulses! At Green Grocer, we are passionate about bringing the healthiest, highest-quality produce right to your doorstep.Our mission is simple: to provide fresh, locally sourced, and sustainably grown food that supports healthy living and a sustainable planet.
+
+                </p>
+
+
+            </div>
+        </div>
+    </div>
+
+
+    <footer class="bg-light text-dark">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Contact Us</h5>
+                    <p>123 GreenGrocers,<br>Nashik 422005, India<br>Email: abc@gmail.com<br>Phone: +123456789</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Feedback</a></li>
+                        <li><a href="#">Help & support</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Follow Us</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr>
+        </div>
+    </footer>
+</body>

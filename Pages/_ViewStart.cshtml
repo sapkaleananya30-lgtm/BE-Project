@@ -1,0 +1,12 @@
+﻿@{
+    Layout = "_Layout";
+}
+@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
+
+@{
+    var userEmail = HttpContextAccessor.HttpContext.Session.GetString("UserEmail");
+    if (string.IsNullOrEmpty(userEmail) && !Context.Request.Path.Value.Contains("login") && !Context.Request.Path.Value.Contains("registeration"))
+    {
+        Context.Response.Redirect("/login");
+    }
+}

@@ -1,0 +1,113 @@
+﻿@page
+@model be_project.Pages.RegistrationModel
+@{
+    ViewData["Title"] = "Registration Page";
+    ViewData["HideNavbar"] = true;
+    ViewData["HideFooter"] = true;
+}
+
+<style>
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        background-color: #f0f0f0;
+    }
+
+    .form-container {
+        background-color: rgba(19, 19, 19, 0.8);
+        color: white;
+        padding: 30px;
+        border-radius: 10px;
+        width: 100%;
+        max-width: 400px;
+        box-sizing: border-box;
+        text-align: center;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    input, select {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        box-sizing: border-box;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+
+    .btn {
+        background-color: #6563e6;
+        color: white;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        width: 100%;
+    }
+
+        .btn:hover {
+            background-color: #6158d7;
+        }
+
+    .gender-label {
+        display: flex;
+        justify-content: space-around;
+        margin-bottom: 20px;
+    }
+
+        .gender-label input {
+            margin-right: 5px;
+        }
+
+    p a {
+        color: #6563e6;
+        text-decoration: none;
+    }
+
+    h3 {
+        margin-bottom: 20px;
+    }
+</style>
+
+<div class="form-container">
+    <form method="post">
+        <h3>Register Now</h3>
+
+        <input type="text" asp-for="Name" placeholder="Enter your name" required class="box">
+
+        <input type="email" asp-for="Email" placeholder="Enter your email" required class="box">
+
+        <input type="password" asp-for="Password" placeholder="Enter your password" required class="box">
+
+        <input type="password" asp-for="ConfirmPassword" placeholder="Confirm your password" required class="box">
+
+        <select asp-for="UserType" class="box">
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+            <option value="farmer">Farmer</option>
+        </select>
+
+        <div class="gender-label">
+            <label>
+                <input type="radio" asp-for="Gender" value="male"> Male
+            </label>
+            <label>
+                <input type="radio" asp-for="Gender" value="female"> Female
+            </label>
+            <label>
+                <input type="radio" asp-for="Gender" value="other"> Other
+            </label>
+        </div>
+
+        <button type="submit" class="btn">Register Now</button>
+
+        <li class="nav-item" style="color : white">
+            <a class="nav-link text-light" asp-page="/login">Already have an account? Login now</a>
+        </li>
+
+        <p style="color: red">@Model.ErrorMessage</p>
+        <p style="color: green">@Model.SuccessMessage</p>
+    </form>
+</div>
